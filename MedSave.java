@@ -62,7 +62,7 @@ public class MedSave {
     static Connection getConnection() throws SQLException {
         String url = "jdbc:mysql://localhost:3306/user_db";
         String user = "root";
-        String password = "Sitara@1999*";
+        String password = "****";
         return DriverManager.getConnection(url, user, password);
     }
 
