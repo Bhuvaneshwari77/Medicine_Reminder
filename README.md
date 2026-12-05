@@ -1,29 +1,41 @@
-# MedReminder
+# CareChime - Medicine Reminder System
 
-## An application designed with senior citizens in mind to help them take their medicines on time
+A senior-friendly Java Swing desktop application with MySQL database integration that helps users schedule, track, update, and delete daily medicine reminders with automated audio alarms.
 
-### Status : Developing
+## Key Features
+- **Full CRUD Database Storage:** Automatically saves, loads, updates, and deletes reminders in MySQL (`user_db`).
+- **Multi-Day Scheduling:** Add a single reminder or repeat a medicine schedule across multiple days at once (e.g., 30 days).
+- **Automated Audio Alarm:** Background timer checks date and time every 3 seconds and plays a continuous audio alert (`alarm.wav` / `sound1.wav`) with a one-click **STOP ALARM** button.
+- **Accessible Interface:** High-contrast layout with large fonts designed for readability.
 
-## Algorithm
+## Tech Stack
+- **Language:** Java (JDK 24)
+- **GUI Framework:** Java Swing (`JFrame`, `JTable`)
+- **Database:** MySQL Server 8.0 + JDBC (`mysql-connector-j`)
+- **IDE:** Apache NetBeans
 
-Opening the interface the user gets a blank page with options to add modify and delete medicine.  
-Once the user adds a medicine it will be added to the list displaying name and time.  
-If the user wants to modify a medicine he/she can do so by selecting the medicine.  
-They will be reminded by a 10 second sound.
+## Database Setup (MySQL)
+Run the following SQL script in **MySQL Workbench** before running the application:
 
-## Packages used
-1. java.util 
-2. java.io 
-3. java.swing 
-4. java.swing.table
-5. java.awt
-6. java.awt.event
-7. java.sound.sampled
+```sql
+CREATE DATABASE IF NOT EXISTS user_db;
+USE user_db;
 
-## Features to be added
+CREATE TABLE IF NOT EXISTS reminders (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    med_name VARCHAR(100) NOT NULL,
+    med_date VARCHAR(20) NOT NULL,
+    hour24 INT NOT NULL,
+    minute INT NOT NULL,
+    display_time VARCHAR(20) NOT NULL
+);
+```
 
-A button to stop alarm on user click  
-Facility to store images of medicine to identify them quickly  
-Highlighting of the medicine to be taken during the alarm  
+## How to Run
+1. Clone or download this repository.
+2. Open the project in **Apache NetBeans** (or any Java IDE).
+3. Add **`mysql-connector-j`** (`.jar`) to your project's **Libraries / Classpath**.
+4. Update the MySQL username and password in `MedSave.java` inside `getConnection()` if needed (default: user `"root"`, password `""`).
+5. Run **`MedSave.java`**.
 
 
